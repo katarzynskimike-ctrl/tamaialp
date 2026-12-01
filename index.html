@@ -3992,6 +3992,7 @@
   /* MOBILE — JEDNA strona dla wszystkich (zlikwidowany tryb „slim" + przełącznik „wersja desktop") */
   .full-toggle{display:none !important}
   .desktop-fab{display:none !important}
+  html,body{overflow-x:hidden} /* była w usuniętej sekcji „Zobacz w 20 sekund”; bez niej wąski ekran przewija się w bok */
   @media (max-width: 900px){
     /* Hero na telefonie: ciężki mockup chowamy — jego rolę przejmuje #pulpit tuż pod hero */
     .hero .hero-visual{ display:none; }
@@ -4077,7 +4078,7 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
     </a>
     <ul class="nav-links">
       <li><a href="#calculator">Kalkulator strat</a></li>
-      <li><a href="#anim-flow">Jak działa</a></li>
+      <li><a href="/jak-dziala-centralka-ai">Jak działa</a></li>
       <li><a href="#roi">Zwrot z inwestycji</a></li>
       <li><a href="#pricing">Cennik</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -4095,7 +4096,7 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
     <ul>
       <li><a href="#wszystko">Kurs + Telefon AI</a></li>
       <li><a href="#calculator">Kalkulator strat</a></li>
-      <li><a href="#anim-flow">Jak działa</a></li>
+      <li><a href="/jak-dziala-centralka-ai">Jak działa</a></li>
       <li><a href="#pricing">Cennik</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="https://app.tamaia.pl" target="_blank" rel="noopener" style="display:block; text-align:center; padding:12px; border:2px solid var(--gold-1); border-radius:8px; color:var(--gold-1); font-weight:600; margin-top:8px;">Zaloguj się →</a></li>
@@ -4200,15 +4201,6 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
     </div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ===== BANNER: pacjenci wolą rozmawiać z ludźmi (pod hero) ===== -->
-<section id="pasek-zaufania" style="background:var(--navy-dark);color:#fff;padding:46px 0;" aria-label="Dowody i zaufanie">
-  <div class="container" style="max-width:920px;text-align:center;">
-    <p style="font-family:Georgia,serif;font-size:1.7rem;font-weight:700;color:#fff;margin:0 0 14px;line-height:1.3;">Ponad <span style="color:var(--gold-2);">90% pacjentów</span> dzwoni w godzinach otwarcia.</p>
-    <p style="font-size:1.06rem;color:rgba(255,255,255,.85);line-height:1.65;margin:0 auto 12px;max-width:760px;">Biznesowo najważniejsza jest <strong style="color:#fff;">skuteczność rozmów Twojej recepcji</strong> — nie voicebotów. Pacjenci chcą i wolą rozmawiać z ludźmi.</p>
-    <p style="font-size:1.12rem;font-weight:700;color:var(--gold-2);margin:16px 0 0;">A Ty jak uważasz?</p>
   </div>
 </section>
 
@@ -4495,25 +4487,36 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
   </div>
 </section>
 
-<!-- ===== ANIMACJA PROBLEM → MAIA → EFEKT ===== -->
-<section id="anim-flow" style="background:#fff;" aria-labelledby="anim-flow-h">
-  <style>html,body{overflow-x:hidden} @media(max-width:900px){#anim-flow iframe{height:380px}}</style>
+<!-- ===== RAPORT MARKETINGOWY (animacja w ramce: anim-raport-marketingowy.html) ===== -->
+<section class="section" id="raport-marketingowy" aria-labelledby="raport-marketingowy-h">
   <div class="container">
-    <div class="section-header">
-      <span class="eyebrow">Zobacz w 20 sekund</span>
-      <h2 id="anim-flow-h">Jak działa centralka AI w gabinecie: od telefonu pacjenta do umówionej wizyty</h2>
-      <p>Problem → MAIA → efekt. Tak system zamienia rozmowy w przychód, który zostaje u Ciebie.</p>
-      <p style="margin-top:6px;font-weight:600;color:var(--navy);">Bez statystyk nawet nie wiesz, ilu pacjentów tracisz — i ilu oddajesz konkurencji.</p>
+    <p class="eyebrow">MODUŁ MARKETINGOWY</p>
+    <h2 id="raport-marketingowy-h">Ile kosztuje umówiona wizyta z reklamy? Raport marketingowy w TAMAIA</h2>
+    <p class="ws-sub">Wydatki z Google Ads i Mety, telefony do rejestracji i oceny rozmów w jednym raporcie.</p>
+    <ul class="rm-punkty">
+      <li><span><strong>Ile kosztuje umówiona wizyta z każdej kampanii.</strong> W przykładzie ta sama wizyta kosztuje od 107 zł do 1 120 zł — zależnie od kampanii.</span></li>
+      <li><span><strong>Które kampanie przyprowadzają pacjentów, a które tylko telefony.</strong> Przy każdej kampanii: telefony, umówione wizyty i koszt jednej wizyty.</span></li>
+      <li><span><strong>Ile kosztują telefony, na które nikt nie oddzwonił.</strong> Raport liczy je osobno, razem z wydatkiem na reklamę, który na nie poszedł.</span></li>
+    </ul>
+    <div class="rm-ramka">
+      <iframe loading="lazy" src="anim-raport-marketingowy.html" title="Raport marketingowy TAMAIA: od kliknięcia w reklamę do umówionej wizyty"></iframe>
     </div>
-    <div style="max-width:800px;margin:28px auto 0;">
-      <iframe loading="lazy" src="anim-problem-efekt-light.html" title="TAMAIA — Problem → MAIA → Efekt" allow="autoplay; fullscreen" style="width:100%;height:490px;border:0;border-radius:20px;display:block;box-shadow:0 16px 40px rgba(10,30,63,0.08);"></iframe>
-      <!-- mobile: animacja sama pokazuje zdjęcie w tle -->
-      <p style="text-align:center;font-size:0.85rem;color:var(--text-muted);margin-top:14px;line-height:1.5;">18% to <strong>średnia możliwego wzrostu</strong> — Twój gabinet może mieć mniejszy lub większy.</p>
-      <p style="text-align:center;margin-top:10px;"><a href="/jak-dziala-centralka-ai" style="color:var(--navy);font-weight:600;display:inline-flex;align-items:center;min-height:44px;">Zobacz krok po kroku, co dzieje się z telefonem pacjenta →</a></p>
-      <!-- (film jest teraz w tle animacji) -->
-    </div>
+    <p class="rm-podpis">Dane przykładowe · u Ciebie będą Twoje kampanie. Moduł marketingowy jest w <a href="#pricing">planie Pro</a>.</p>
   </div>
+  <style>
+    /* Wysokość ramki = okno animacji (16:10, 1:1, 3:4 jak w pliku animacji) + pasek sterowania 44 px + odstępy 10+12+10 px. */
+    #raport-marketingowy .rm-ramka{max-width:1000px;margin:0 auto;container-type:inline-size}
+    #raport-marketingowy .rm-ramka iframe{display:block;width:100%;border:0;background:transparent;height:calc((100cqi - 20px)*.625 + 76px)}
+    @container (max-width:779px){#raport-marketingowy .rm-ramka iframe{height:calc(100cqi - 20px + 76px)}}
+    @container (max-width:539px){#raport-marketingowy .rm-ramka iframe{height:calc((100cqi - 20px)*4/3 + 76px)}}
+    #raport-marketingowy .rm-podpis{text-align:center;font-size:.85rem;color:var(--text-muted);margin:14px auto 0;max-width:640px;line-height:1.5}
+    #raport-marketingowy .rm-podpis a{color:var(--navy);font-weight:600}
+    #raport-marketingowy .rm-punkty{list-style:none;max-width:720px;margin:0 auto 28px;padding:0}
+    #raport-marketingowy .rm-punkty li{display:flex;align-items:flex-start;gap:10px;padding:7px 0;font-size:1rem;line-height:1.55;color:var(--text)}
+    #raport-marketingowy .rm-punkty li::before{content:"✓";color:var(--gold-1);font-weight:700;flex-shrink:0}
+  </style>
 </section>
+
 
 <!-- ===== SOLUTION OVERVIEW — 6 narzędzi MAII ===== -->
 
@@ -4529,6 +4532,7 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
     <div class="demo-anim demo-full">
       <iframe loading="lazy" src="anim-hero.html" title="Rozmowa pacjenta zamienia się w umówioną wizytę" allow="autoplay; fullscreen" style="height:560px"></iframe>
     </div>
+    <p style="text-align:center;margin:-28px auto 24px;"><a href="/jak-dziala-centralka-ai" style="color:var(--navy);font-weight:600;display:inline-flex;align-items:center;min-height:44px;">Zobacz krok po kroku, co dzieje się z telefonem pacjenta →</a></p>
     <div style="text-align:center;margin:0 auto 8px;">
       <p style="font-size:1.05rem;font-weight:700;color:var(--navy);margin:0 0 14px;">Chcesz zobaczyć to na danych swojego gabinetu?</p>
       <a href="#cta" class="btn btn-primary btn-lg">Umów rozmowę o starcie →</a>
@@ -4539,28 +4543,6 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
     #demo .demo-anim iframe{display:block;width:100%;border:0}
     #demo .demo-grid2{display:grid;grid-template-columns:1fr;gap:44px;max-width:1000px;margin:0 auto}
     #demo .demo-grid2 .demo-anim{margin-bottom:0;max-width:none}
-  </style>
-</section>
-
-<!-- ===== RAPORT MARKETINGOWY (animacja w ramce: anim-raport-marketingowy.html) ===== -->
-<section class="section" id="raport-marketingowy" aria-labelledby="raport-marketingowy-h">
-  <div class="container">
-    <p class="eyebrow">MODUŁ MARKETINGOWY</p>
-    <h2 id="raport-marketingowy-h">Ile kosztuje umówiona wizyta z reklamy? Raport marketingowy w TAMAIA</h2>
-    <p class="ws-sub">Wydatki z Google Ads i Mety, telefony do rejestracji i oceny rozmów w jednym raporcie. Widzisz, która kampania przynosi wizyty, a która tylko telefony.</p>
-    <div class="rm-ramka">
-      <iframe loading="lazy" src="anim-raport-marketingowy.html" title="Raport marketingowy TAMAIA: od kliknięcia w reklamę do umówionej wizyty"></iframe>
-    </div>
-    <p class="rm-podpis">Dane przykładowe · u Ciebie będą Twoje kampanie. Moduł marketingowy jest w <a href="#pricing">planie Pro</a>.</p>
-  </div>
-  <style>
-    /* Wysokość ramki = okno animacji (16:10, 1:1, 3:4 jak w pliku animacji) + pasek sterowania 44 px + odstępy 10+12+10 px. */
-    #raport-marketingowy .rm-ramka{max-width:1000px;margin:0 auto;container-type:inline-size}
-    #raport-marketingowy .rm-ramka iframe{display:block;width:100%;border:0;background:transparent;height:calc((100cqi - 20px)*.625 + 76px)}
-    @container (max-width:779px){#raport-marketingowy .rm-ramka iframe{height:calc(100cqi - 20px + 76px)}}
-    @container (max-width:539px){#raport-marketingowy .rm-ramka iframe{height:calc((100cqi - 20px)*4/3 + 76px)}}
-    #raport-marketingowy .rm-podpis{text-align:center;font-size:.85rem;color:var(--text-muted);margin:14px auto 0;max-width:640px;line-height:1.5}
-    #raport-marketingowy .rm-podpis a{color:var(--navy);font-weight:600}
   </style>
 </section>
 
@@ -5762,7 +5744,6 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
       <div class="footer-col">
         <h4>Produkt</h4>
         <ul>
-          <li><a href="#anim-flow">Jak działa</a></li>
           <li><a href="#wszystko">Funkcje</a></li>
           <li><a href="#pricing">Cennik</a></li>
           <li><a href="#faq">FAQ</a></li>
