@@ -368,6 +368,8 @@
   }
   .hero-text .eyebrow { margin-bottom: 16px; display: block; }
   .hero h1 { margin-bottom: 22px; }
+  /* Na laptopie 1366x768 nagłówek 57,6 px spychał przycisk na 930 px, pod pierwszy ekran. */
+  @media (min-width: 901px) { .hero h1 { font-size: clamp(2.2rem, 3.1vw, 2.65rem); } .hero .hero-lead { margin-bottom: 26px; } }
   .hero h1 .accent {
     /* Zloto jest podkresleniem, nie litera. Gradient przyciety do tekstu dawal
        kontrast 2,4:1 (#C9A24A) i 1,7:1 (#E5C36A) przy progu AA 3,0 dla duzego tekstu.
@@ -3395,14 +3397,14 @@
   .cta-left p { color: rgba(255,255,255,0.85); font-size: 1.1rem; margin-bottom: 24px; }
   .cta-bullets { list-style: none; margin-bottom: 26px; }
   .cta-bullets li {
-    padding: 8px 0;
+    padding: 8px 0 8px 28px;
     color: rgba(255,255,255,0.9);
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    position: relative;
   }
   .cta-bullets li::before {
     content: "✓";
+    position: absolute;
+    left: 0;
     color: var(--gold-2);
     font-weight: 700;
     font-size: 1.1rem;
@@ -3483,7 +3485,16 @@
   .form-success h3 { color: var(--success); }
 
   @media (max-width: 900px) {
-    .cta-grid { grid-template-columns: 1fr; gap: 40px; }
+    .cta-grid { grid-template-columns: 1fr; gap: 20px; }
+    /* Po kliknięciu CTA na telefonie od razu widać pole formularza, punkty schodzą pod formularz. */
+    .cta-final { padding: 28px 0 56px; }
+    .cta-left { display: contents; }
+    .cta-left h2, .cta-left p { margin-bottom: 0; }
+    .cta-left p { font-size: 1rem; line-height: 1.5; }
+    .cta-bullets { order: 1; margin-bottom: 0; }
+  }
+  @media (max-width: 600px) {
+    .lead-form { padding: 24px 20px; }
   }
 
   /* ===== STICKY CTA ===== */
@@ -3648,6 +3659,7 @@
   .maia-float.dragging { transition: none; cursor: grabbing; }
   .desktop-fab{ transition: transform .2s ease; }
   body.cta-up .maia-float, body.cta-up .desktop-fab{ transform: translateY(-88px); }
+  @media (max-width: 720px) { body.cta-form .maia-float { visibility: hidden; } }
   .maia-float .maia-av { position: relative; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); border: 2px solid var(--gold-1); color: var(--gold-2); display: flex; align-items: center; justify-content: center; font-family: Georgia, serif; font-weight: 700; font-size: 19px; flex-shrink: 0; }
   .maia-float .maia-dot { position: absolute; bottom: -1px; right: -1px; width: 11px; height: 11px; border-radius: 50%; background: #4ade80; border: 2px solid #fff; animation: maiaDot 2.4s infinite; }
   .maia-float .maia-cta { text-align: left; line-height: 1.2; padding-right: 4px; }
@@ -3925,8 +3937,8 @@
   .wp-step.active .wp-dot { background: var(--gold-1); border-color: var(--gold-1); color: var(--white); transform: scale(1.1); }
   .wp-step.active .wp-label { color: var(--navy); }
   .wp-step.completed .wp-dot { background: #2E7D3E; border-color: #2E7D3E; color: var(--white); }
-  .wp-step.completed .wp-dot::after { content: '✓'; }
-  .wp-step.completed .wp-dot span { display: none; }
+  .wp-step.completed .wp-dot { font-size: 0; }
+  .wp-step.completed .wp-dot::after { content: '✓'; font-size: 0.85rem; }
   @media (max-width: 600px) {
     .wp-label { font-size: 0.62rem; }
     .wp-dot { width: 24px; height: 24px; font-size: 0.75rem; }
@@ -4121,14 +4133,14 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
         <p class="hero-lead">
           A <strong>modern, intelligent cloud phone system</strong> that <strong>measures how well every call performs</strong> and shows your front desk how to book more appointments — because patients would rather talk <strong>to people, not bots</strong>.
         </p>
+        <div class="hero-cta-group">
+          <a href="#cta" class="btn btn-primary btn-lg">Book a call and a 14-day trial</a>
+          <div class="hero-cta-sub"><b>Leave your number, we will call within 1 day.</b> We connect your numbers and you get a <b>14-day trial, no card</b>. Setup <b>free</b>, live in <b>5 days</b>.</div>
+        </div>
         <div class="hero-anchor">
           <span class="ha-tag">What one phone call costs</span>
           <div class="ha-big">One missed — or badly handled — call ≈ <b>a lost treatment plan worth PLN 7,000–45,000</b>.</div>
           <div class="ha-sub">The outcome is the same: the patient books elsewhere. On the real dashboard of one of our practices, <b>64 out of every 100 calls</b> weren't answered live — and some answered calls are lost too, simply because the conversation was handled poorly.</div>
-        </div>
-        <div class="hero-cta-group">
-          <a href="#cta" class="btn btn-primary btn-lg">Book a 20-minute call</a>
-          <div class="hero-cta-sub"><b>14-day trial, no card</b> — we start it after a short call, because we connect your numbers. We usually call the same day. Setup <b>free</b>, live in <b>5 days</b>.</div>
         </div>
         <div class="hero-trust">
           <div><strong>14 years</strong> in the dental industry</div>
@@ -4368,7 +4380,7 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
     </div>
     <div class="wcd-grid" id="wcd-grid"></div>
     <div class="wcd-foot">
-      <a href="#cta">Book a 20-minute call</a>
+      <a href="#cta">Book a call and a 14-day trial</a>
       <div class="h">The data on these screens is sample data · yours will be your own.</div>
     </div>
   </div>
@@ -4523,7 +4535,7 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
     </div>
     <div style="text-align:center;margin:0 auto 8px;">
       <p style="font-size:1.05rem;font-weight:700;color:var(--navy);margin:0 0 14px;">Want to see this on your own practice’s data?</p>
-      <a href="#cta" class="btn btn-primary btn-lg">Book a 20-minute call →</a>
+      <a href="#cta" class="btn btn-primary btn-lg">Book a call and a 14-day trial →</a>
     </div>
   </div>
   <style>
@@ -4839,7 +4851,7 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
       </div>
 
       <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 28px;">
-        <a href="#cta" class="btn btn-primary btn-lg">Book a 20-minute call →</a>
+        <a href="#cta" class="btn btn-primary btn-lg">Book a call and a 14-day trial →</a>
         <a href="#pricing" class="btn btn-outline btn-lg" style="border-color: rgba(229,195,106,0.6); color: var(--gold-2);">See pricing ↓</a>
       </div>
     </div>
@@ -5505,19 +5517,19 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
   <div class="container">
     <div class="cta-grid">
       <div class="cta-left">
-        <h2 style="margin-top: 28px;">Let's talk about your start</h2>
-        <p>The configuration from the calculator above is attached to your enquiry. <strong>We will call you within 1 day</strong> to talk about access to the free 14-day trial. The decision is yours.</p>
+        <h2>Book a call and a <span style="white-space:nowrap">14-day</span> trial</h2>
+        <p>Leave your contact details. <strong>We will call you within 1 day</strong> to talk about starting the free trial. The decision is yours.</p>
         <ul class="cta-bullets">
-          <li><strong>Free setup</strong> — you bear no onboarding costs</li>
-          <li>14 days to decide with full information (with a free trial, no card)</li>
-          <li>One invoice for everything</li>
-          <li>We configure it in 1–3 days — most often the system is live on day 5</li>
+          <li><strong>Within 1 day</strong> we call and agree how to connect your numbers</li>
+          <li><strong>In 1–3 days</strong> we configure everything for you, with no onboarding costs. Most often the system is live on day 5</li>
+          <li><strong>For 14 days</strong> you test it without giving a card</li>
+          <li><strong>After the trial you decide.</strong> Nothing is charged automatically, and if you stay you get one invoice for everything</li>
         </ul>
       </div>
 
       <div class="lead-form" id="leadForm">
         <div class="wizard-progress" id="wizardProgress">
-          <div class="wp-step active" data-step="1"><span class="wp-dot">1</span><span class="wp-label">About you</span></div>
+          <div class="wp-step active" data-step="1"><span class="wp-dot">1</span><span class="wp-label">Contact</span></div>
           <div class="wp-step" data-step="2"><span class="wp-dot">2</span><span class="wp-label">Scale</span></div>
           <div class="wp-step" data-step="3"><span class="wp-dot">3</span><span class="wp-label">Telephony</span></div>
           <div class="wp-step" data-step="4"><span class="wp-dot">4</span><span class="wp-label">0% finance</span></div>
@@ -5527,8 +5539,8 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
 
           <!-- KROK 1 -->
           <div class="wizard-step active" data-step="1">
-            <h3 class="ws-title">Tell us about yourself</h3>
-            <p class="ws-sub">We start with the basics — so we can put together a proposal that fits your practice.</p>
+            <h3 class="ws-title">Where should we call?</h3>
+            <p class="ws-sub">Type your contact details here. The next steps are almost all clicks.</p>
             <label class="ws-field"><span>Full name *</span><input type="text" name="name" required autocomplete="name" placeholder="e.g. Anna Kowalska"></label>
             <label class="ws-field"><span>Email *</span><input type="email" name="email" required autocomplete="email" placeholder="anna@practice.pl"></label>
             <label class="ws-field"><span>Phone number *</span><input type="tel" name="phone" required autocomplete="tel" placeholder="+48 600 000 000"></label>
@@ -5617,8 +5629,9 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
             </fieldset>
             <div class="ws-actions">
               <button type="button" class="ws-btn ws-btn-back" onclick="wizardBack()">← Back</button>
-              <button type="submit" class="ws-btn ws-btn-primary ws-btn-final">✓ Send my enquiry</button>
+              <button type="submit" class="ws-btn ws-btn-primary ws-btn-final">Send and book my call</button>
             </div>
+            <p class="ws-sub" style="margin:14px 0 0;text-align:center;">No card, no commitment. We will call within 1 day.</p>
           </div>
 
         </form>
@@ -5772,7 +5785,7 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
 <div class="sticky-cta" id="stickyCta">
   <div class="sticky-cta-inner">
     <div class="sticky-cta-text">
-      <strong>14 days free</strong> <small>· no card, no commitment</small>
+      <strong>14-day trial, no card</strong> <small>· leave your number, we call within 1 day</small>
     </div>
     <div style="display: flex; align-items: center; gap: 14px;">
       <a href="tel:+48886570047" class="sticky-cta-phone" data-numer>📞 886 570 047</a>
@@ -5928,8 +5941,8 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
     <button class="popup-close" onclick="closePopup()" aria-label="Close">×</button>
     <div class="popup-icon">💬</div>
     <h3>Before you go — try it for 14 days</h3>
-    <p>We activate a trial account <strong>with no card and no commitment</strong>. Explore the full system, the AI reports and the Excellent Reception materials. You decide after 14 days.</p>
-    <a href="#cta" class="btn btn-primary btn-lg" style="width: 100%;" onclick="setIntent('free trial'); closePopup();">Activate the 14-day trial →</a>
+    <p>We activate a trial account <strong>with no card and no commitment</strong>. Explore the full system, the AI reports and the Excellent Reception materials. It starts after a short call, because we connect your numbers. You decide after 14 days.</p>
+    <a href="#cta" class="btn btn-primary btn-lg" style="width: 100%;" onclick="setIntent('free trial'); closePopup();">Book a call and a 14-day trial →</a>
   </div>
 </div>
 
@@ -6175,10 +6188,32 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
   // ===== STICKY CTA on scroll =====
   const stickyCta = document.getElementById('stickyCta');
   window.addEventListener('scroll', () => {
-    var __ctaShow = (window.scrollY > 600 && window.scrollY < document.body.scrollHeight - 1500);
+    // Pasek znika, gdy na ekranie jest formularz: zasłaniał przycisk „Dalej" i pola.
+    var __cta = document.getElementById('cta').getBoundingClientRect();
+    var __ctaShow = window.scrollY > 600 && __cta.top > window.innerHeight;
     stickyCta.classList.toggle('visible', __ctaShow);
     document.body.classList.toggle('cta-up', __ctaShow);
+    document.body.classList.toggle('cta-form', __cta.top < window.innerHeight && __cta.bottom > 0);
   });
+
+  // ===== KLIK W CTA TRAFIA W FORMULARZ =====
+  // Sekcje powyżej doczytują się już po kliknięciu i spychały formularz (telefon: 298 px za nisko).
+  // Wyrównujemy kilka razy, do pierwszego ruchu odwiedzającego.
+  function trafWFormularz() {
+    var dosc = false;
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (z) {
+      window.addEventListener(z, function () { dosc = true; }, { once: true, passive: true });
+    });
+    [0, 250, 800, 1600].forEach(function (ms) {
+      setTimeout(function () {
+        if (!dosc) document.getElementById('cta').scrollIntoView({ behavior: 'instant', block: 'start' });
+      }, ms);
+    });
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a[href="#cta"]')) trafWFormularz();
+  });
+  if (location.hash === '#cta') window.addEventListener('load', trafWFormularz);
 
   // ===== EXIT INTENT POPUP =====
   const exitPopup = document.getElementById('exitPopup');
@@ -6383,15 +6418,9 @@ Monthly price (gross, 23% VAT): ${config.monthly_brutto}`
       const step = getStep(currentStep);
       if (!step) return false;
       const inputs = step.querySelectorAll('input[required], select[required], textarea[required]');
-      let firstInvalid = null;
-      inputs.forEach(inp => {
-        if (!inp.checkValidity()) {
-          inp.reportValidity();
-          if (!firstInvalid) firstInvalid = inp;
-        }
-      });
-      if (firstInvalid) return false;
-      return true;
+      const firstInvalid = [...inputs].find(inp => !inp.checkValidity());
+      if (firstInvalid) firstInvalid.reportValidity();
+      return !firstInvalid;
     }
 
     window.wizardNext = function() {
@@ -6401,6 +6430,12 @@ Monthly price (gross, 23% VAT): ${config.monthly_brutto}`
     window.wizardBack = function() {
       if (currentStep > 1) showStep(currentStep - 1);
     };
+    /* Enter wysyłał ukryty przycisk z kroku 5, a przeglądarka blokowała to bez komunikatu. */
+    document.getElementById('wizardForm').addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' || e.target.tagName !== 'INPUT' || currentStep === totalSteps) return;
+      e.preventDefault();
+      window.wizardNext();
+    });
     /* Pole obowiazkowe MUSI byc widoczne: przegladarka nie pokaze dymka walidacji
        nad polem schowanym przez display:none — formularz zablokowalby sie bez komunikatu.
        Dlatego required zdejmujemy DOKLADNIE wtedy, gdy chowamy pole. */

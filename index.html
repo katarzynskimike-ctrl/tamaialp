@@ -373,6 +373,8 @@
   }
   .hero-text .eyebrow { margin-bottom: 16px; display: block; }
   .hero h1 { margin-bottom: 22px; }
+  /* Na laptopie 1366x768 nagłówek 57,6 px spychał przycisk na 930 px, pod pierwszy ekran. */
+  @media (min-width: 901px) { .hero h1 { font-size: clamp(2.2rem, 3.1vw, 2.65rem); } .hero .hero-lead { margin-bottom: 26px; } }
   .hero h1 .accent {
     /* Zloto jest podkresleniem, nie litera. Gradient przyciety do tekstu dawal
        kontrast 2,4:1 (#C9A24A) i 1,7:1 (#E5C36A) przy progu AA 3,0 dla duzego tekstu.
@@ -3400,14 +3402,14 @@
   .cta-left p { color: rgba(255,255,255,0.85); font-size: 1.1rem; margin-bottom: 24px; }
   .cta-bullets { list-style: none; margin-bottom: 26px; }
   .cta-bullets li {
-    padding: 8px 0;
+    padding: 8px 0 8px 28px;
     color: rgba(255,255,255,0.9);
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    position: relative;
   }
   .cta-bullets li::before {
     content: "✓";
+    position: absolute;
+    left: 0;
     color: var(--gold-2);
     font-weight: 700;
     font-size: 1.1rem;
@@ -3488,7 +3490,16 @@
   .form-success h3 { color: var(--success); }
 
   @media (max-width: 900px) {
-    .cta-grid { grid-template-columns: 1fr; gap: 40px; }
+    .cta-grid { grid-template-columns: 1fr; gap: 20px; }
+    /* Po kliknięciu CTA na telefonie od razu widać pole formularza, punkty schodzą pod formularz. */
+    .cta-final { padding: 28px 0 56px; }
+    .cta-left { display: contents; }
+    .cta-left h2, .cta-left p { margin-bottom: 0; }
+    .cta-left p { font-size: 1rem; line-height: 1.5; }
+    .cta-bullets { order: 1; margin-bottom: 0; }
+  }
+  @media (max-width: 600px) {
+    .lead-form { padding: 24px 20px; }
   }
 
   /* ===== STICKY CTA ===== */
@@ -3653,6 +3664,7 @@
   .maia-float.dragging { transition: none; cursor: grabbing; }
   .desktop-fab{ transition: transform .2s ease; }
   body.cta-up .maia-float, body.cta-up .desktop-fab{ transform: translateY(-88px); }
+  @media (max-width: 720px) { body.cta-form .maia-float { visibility: hidden; } }
   .maia-float .maia-av { position: relative; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); border: 2px solid var(--gold-1); color: var(--gold-2); display: flex; align-items: center; justify-content: center; font-family: Georgia, serif; font-weight: 700; font-size: 19px; flex-shrink: 0; }
   .maia-float .maia-dot { position: absolute; bottom: -1px; right: -1px; width: 11px; height: 11px; border-radius: 50%; background: #4ade80; border: 2px solid #fff; animation: maiaDot 2.4s infinite; }
   .maia-float .maia-cta { text-align: left; line-height: 1.2; padding-right: 4px; }
@@ -3930,8 +3942,8 @@
   .wp-step.active .wp-dot { background: var(--gold-1); border-color: var(--gold-1); color: var(--white); transform: scale(1.1); }
   .wp-step.active .wp-label { color: var(--navy); }
   .wp-step.completed .wp-dot { background: #2E7D3E; border-color: #2E7D3E; color: var(--white); }
-  .wp-step.completed .wp-dot::after { content: '✓'; }
-  .wp-step.completed .wp-dot span { display: none; }
+  .wp-step.completed .wp-dot { font-size: 0; }
+  .wp-step.completed .wp-dot::after { content: '✓'; font-size: 0.85rem; }
   @media (max-width: 600px) {
     .wp-label { font-size: 0.62rem; }
     .wp-dot { width: 24px; height: 24px; font-size: 0.75rem; }
@@ -4130,14 +4142,14 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
         <p class="hero-lead">
           <strong>Nowoczesna i inteligentna centralka telefoniczna</strong>, która <strong>mierzy skuteczność każdej rozmowy</strong> i podpowiada rejestracji, jak umawiać więcej wizyt – bo pacjenci wolą rozmawiać <strong>z ludźmi, nie z botami</strong>.
         </p>
+        <div class="hero-cta-group">
+          <a href="#cta" class="btn btn-primary btn-lg">Umów rozmowę i test 14 dni</a>
+          <div class="hero-cta-sub"><b>Zostaw numer, zadzwonimy w ciągu 1 dnia.</b> Podłączymy Twoje numery i masz <b>14 dni testu bez karty</b>. Konfiguracja <b>0 zł</b>, centralka gotowa w <b>5 dni</b>.</div>
+        </div>
         <div class="hero-anchor">
           <span class="ha-tag">Ile kosztuje jeden telefon</span>
           <div class="ha-big">Jeden nieodebrany — albo źle poprowadzony — telefon ≈ <b>utracony plan leczenia 7 000–45 000 zł</b>.</div>
           <div class="ha-sub">Skutek jest ten sam: pacjent umawia się gdzie indziej. Na prawdziwym pulpicie jednej z klinik <b>64 ze 100 telefonów</b> nie zostało odebranych na żywo — a część odebranych przepada przez nieskutecznie poprowadzoną rozmowę.</div>
-        </div>
-        <div class="hero-cta-group">
-          <a href="#cta" class="btn btn-primary btn-lg">Umów rozmowę o starcie</a>
-          <div class="hero-cta-sub"><b>14 dni testu bez karty</b> — uruchamiamy go po krótkiej rozmowie, bo podłączamy Twoje numery. Zwykle dzwonimy tego samego dnia. Konfiguracja <b>0 zł</b>, centralka gotowa w <b>5 dni</b>.</div>
         </div>
         <div class="hero-trust">
           <div><strong>14 lat</strong> doświadczenia w branży stomatologicznej</div>
@@ -4292,7 +4304,7 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
     </div>
     <div class="wcd-grid" id="wcd-grid"></div>
     <div class="wcd-foot">
-      <a href="#cta">Umów rozmowę o starcie</a>
+      <a href="#cta">Umów rozmowę i test 14 dni</a>
       <div class="h">Dane na ekranach są przykładowe · u Ciebie będą Twoje.</div>
     </div>
   </div>
@@ -4460,7 +4472,7 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
     <p style="text-align:center;margin:-28px auto 24px;"><a href="/jak-dziala-centralka-ai" style="color:var(--navy);font-weight:600;display:inline-flex;align-items:center;min-height:44px;">Zobacz krok po kroku, co dzieje się z telefonem pacjenta →</a></p>
     <div style="text-align:center;margin:0 auto 8px;">
       <p style="font-size:1.05rem;font-weight:700;color:var(--navy);margin:0 0 14px;">Chcesz zobaczyć to na danych swojego gabinetu?</p>
-      <a href="#cta" class="btn btn-primary btn-lg">Umów rozmowę o starcie →</a>
+      <a href="#cta" class="btn btn-primary btn-lg">Umów rozmowę i test 14 dni →</a>
     </div>
   </div>
   <style>
@@ -4776,7 +4788,7 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
       </div>
 
       <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 28px;">
-        <a href="#cta" class="btn btn-primary btn-lg">Umów rozmowę o starcie →</a>
+        <a href="#cta" class="btn btn-primary btn-lg">Umów rozmowę i test 14 dni →</a>
         <a href="#pricing" class="btn btn-outline btn-lg" style="border-color: rgba(229,195,106,0.6); color: var(--gold-2);">Zobacz cennik ↓</a>
       </div>
     </div>
@@ -5441,19 +5453,19 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
   <div class="container">
     <div class="cta-grid">
       <div class="cta-left">
-        <h2 id="cta-h" style="margin-top: 28px;">Umówmy rozmowę o starcie</h2>
-        <p>Konfiguracja z kalkulatora powyżej zostaje dołączona do zgłoszenia. W ciągu <strong>1 dnia zadzwonimy</strong> do Ciebie i porozmawiamy o dostępie do bezpłatnego testu 14 dni. Ty decydujesz.</p>
+        <h2 id="cta-h">Umów rozmowę i test 14 dni</h2>
+        <p>Zostaw kontakt. W ciągu <strong>1 dnia zadzwonimy</strong> do Ciebie i porozmawiamy o starcie bezpłatnego testu. Ty decydujesz.</p>
         <ul class="cta-bullets">
-          <li><strong>Przygotowanie gratis</strong> — nie ponosisz kosztów wdrożenia</li>
-          <li>14 dni na świadomą decyzję (z bezpłatnym testem bez karty)</li>
-          <li>Jedna faktura na wszystko</li>
-          <li>My konfigurujemy w 1-3 dni — najczęściej działająca centralka w 5. dniu</li>
+          <li><strong>W ciągu 1 dnia</strong> dzwonimy i ustalamy, jak podłączyć Twoje numery</li>
+          <li><strong>W 1–3 dni</strong> konfigurujemy wszystko za Ciebie, bez kosztów wdrożenia. Najczęściej centralka działa w 5. dniu</li>
+          <li><strong>Przez 14 dni</strong> testujesz bez podawania karty</li>
+          <li><strong>Po teście decydujesz Ty.</strong> Nic nie pobieramy automatycznie, a jeśli zostajesz, masz jedną fakturę na wszystko</li>
         </ul>
       </div>
 
       <div class="lead-form" id="leadForm">
         <div class="wizard-progress" id="wizardProgress">
-          <div class="wp-step active" data-step="1"><span class="wp-dot">1</span><span class="wp-label">Kim jesteś</span></div>
+          <div class="wp-step active" data-step="1"><span class="wp-dot">1</span><span class="wp-label">Kontakt</span></div>
           <div class="wp-step" data-step="2"><span class="wp-dot">2</span><span class="wp-label">Skala</span></div>
           <div class="wp-step" data-step="3"><span class="wp-dot">3</span><span class="wp-label">Telefonia</span></div>
           <div class="wp-step" data-step="4"><span class="wp-dot">4</span><span class="wp-label">Raty 0%</span></div>
@@ -5463,8 +5475,8 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
 
           <!-- KROK 1 -->
           <div class="wizard-step active" data-step="1">
-            <h3 class="ws-title">Powiedz nam o sobie</h3>
-            <p class="ws-sub">Zaczynamy od podstaw — żebyśmy przygotowali propozycję dopasowaną do Twojego gabinetu.</p>
+            <h3 class="ws-title">Gdzie mamy zadzwonić?</h3>
+            <p class="ws-sub">Tu wpisujesz kontakt, w kolejnych krokach prawie tylko klikasz.</p>
             <label class="ws-field"><span>Imię i nazwisko *</span><input type="text" name="name" required autocomplete="name" placeholder="np. Anna Kowalska"></label>
             <label class="ws-field"><span>Email *</span><input type="email" name="email" required autocomplete="email" placeholder="anna@praktyka.pl"></label>
             <label class="ws-field"><span>Numer telefonu *</span><input type="tel" name="phone" required autocomplete="tel" placeholder="+48 600 000 000"></label>
@@ -5553,8 +5565,9 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
             </fieldset>
             <div class="ws-actions">
               <button type="button" class="ws-btn ws-btn-back" onclick="wizardBack()">← Wstecz</button>
-              <button type="submit" class="ws-btn ws-btn-primary ws-btn-final">✓ Wyślij zgłoszenie</button>
+              <button type="submit" class="ws-btn ws-btn-primary ws-btn-final">Wyślij i umów rozmowę</button>
             </div>
+            <p class="ws-sub" style="margin:14px 0 0;text-align:center;">Bez karty i bez zobowiązań. Zadzwonimy w ciągu 1 dnia.</p>
           </div>
 
         </form>
@@ -5719,7 +5732,7 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
 <div class="sticky-cta" id="stickyCta">
   <div class="sticky-cta-inner">
     <div class="sticky-cta-text">
-      <strong>14 dni testu bez karty</strong> <small>· startuje po krótkiej rozmowie</small>
+      <strong>14 dni testu bez karty</strong> <small>· zostaw numer, zadzwonimy w ciągu 1 dnia</small>
     </div>
     <div style="display: flex; align-items: center; gap: 14px;">
       <a href="tel:+48886570047" class="sticky-cta-phone" data-numer>📞 886 570 047</a>
@@ -5876,7 +5889,7 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
     <div class="popup-icon">💬</div>
     <h3>Zanim wyjdziesz — wypróbuj 14 dni</h3>
     <p>Test to <strong>14 dni bez karty i bez zobowiązań</strong> — pełen system, raporty AI, kurs Doskonałej Rejestracji. Uruchamiamy go po krótkiej rozmowie, bo podłączamy Twoje numery. Decyzję podejmujesz po 14 dniach.</p>
-    <a href="#cta" class="btn btn-primary btn-lg" style="width: 100%;" onclick="setIntent('bezpłatny test'); closePopup();">Umów rozmowę o starcie →</a>
+    <a href="#cta" class="btn btn-primary btn-lg" style="width: 100%;" onclick="setIntent('bezpłatny test'); closePopup();">Umów rozmowę i test 14 dni →</a>
   </div>
 </div>
 
@@ -6127,10 +6140,32 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
   // ===== STICKY CTA on scroll =====
   const stickyCta = document.getElementById('stickyCta');
   window.addEventListener('scroll', () => {
-    var __ctaShow = (window.scrollY > 600 && window.scrollY < document.body.scrollHeight - 1500);
+    // Pasek znika, gdy na ekranie jest formularz: zasłaniał przycisk „Dalej" i pola.
+    var __cta = document.getElementById('cta').getBoundingClientRect();
+    var __ctaShow = window.scrollY > 600 && __cta.top > window.innerHeight;
     stickyCta.classList.toggle('visible', __ctaShow);
     document.body.classList.toggle('cta-up', __ctaShow);
+    document.body.classList.toggle('cta-form', __cta.top < window.innerHeight && __cta.bottom > 0);
   });
+
+  // ===== KLIK W CTA TRAFIA W FORMULARZ =====
+  // Sekcje powyżej doczytują się już po kliknięciu i spychały formularz (telefon: 298 px za nisko).
+  // Wyrównujemy kilka razy, do pierwszego ruchu odwiedzającego.
+  function trafWFormularz() {
+    var dosc = false;
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (z) {
+      window.addEventListener(z, function () { dosc = true; }, { once: true, passive: true });
+    });
+    [0, 250, 800, 1600].forEach(function (ms) {
+      setTimeout(function () {
+        if (!dosc) document.getElementById('cta').scrollIntoView({ behavior: 'instant', block: 'start' });
+      }, ms);
+    });
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a[href="#cta"]')) trafWFormularz();
+  });
+  if (location.hash === '#cta') window.addEventListener('load', trafWFormularz);
 
   // ===== EXIT INTENT POPUP =====
   const exitPopup = document.getElementById('exitPopup');
@@ -6335,15 +6370,9 @@ Cena miesięcznie (brutto, VAT 23%): ${config.monthly_brutto}`
       const step = getStep(currentStep);
       if (!step) return false;
       const inputs = step.querySelectorAll('input[required], select[required], textarea[required]');
-      let firstInvalid = null;
-      inputs.forEach(inp => {
-        if (!inp.checkValidity()) {
-          inp.reportValidity();
-          if (!firstInvalid) firstInvalid = inp;
-        }
-      });
-      if (firstInvalid) return false;
-      return true;
+      const firstInvalid = [...inputs].find(inp => !inp.checkValidity());
+      if (firstInvalid) firstInvalid.reportValidity();
+      return !firstInvalid;
     }
 
     window.wizardNext = function() {
@@ -6353,6 +6382,12 @@ Cena miesięcznie (brutto, VAT 23%): ${config.monthly_brutto}`
     window.wizardBack = function() {
       if (currentStep > 1) showStep(currentStep - 1);
     };
+    /* Enter wysyłał ukryty przycisk z kroku 5, a przeglądarka blokowała to bez komunikatu. */
+    document.getElementById('wizardForm').addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' || e.target.tagName !== 'INPUT' || currentStep === totalSteps) return;
+      e.preventDefault();
+      window.wizardNext();
+    });
     /* Pole obowiazkowe MUSI byc widoczne: przegladarka nie pokaze dymka walidacji
        nad polem schowanym przez display:none — formularz zablokowalby sie bez komunikatu.
        Dlatego required zdejmujemy DOKLADNIE wtedy, gdy chowamy pole. */
@@ -6661,7 +6696,7 @@ window.addEventListener('message',function(e){var d=e&&e.data;if(!d||!d.tamaiaH)
     var href=a.getAttribute('href')||'';
     var txt=(a.textContent||'').replace(/\s+/g,' ').trim().slice(0,48);
     if(href.indexOf('#cta')>-1 || href.indexOf('app.tamaia.pl')>-1
-       || /Wypróbuj|Zamów|Wyślij zgłoszenie|Zacznij|Umów|Porozmawiaj/i.test(txt)){
+       || /Wypróbuj|Zamów|Wyślij|Zacznij|Umów|Porozmawiaj/i.test(txt)){
       track('cta_click', {label:txt||'(brak)', href:href||'(brak)'});
     }
   }, true);
