@@ -5466,17 +5466,15 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
       <div class="lead-form" id="leadForm">
         <div class="wizard-progress" id="wizardProgress">
           <div class="wp-step active" data-step="1"><span class="wp-dot">1</span><span class="wp-label">Kontakt</span></div>
-          <div class="wp-step" data-step="2"><span class="wp-dot">2</span><span class="wp-label">Skala</span></div>
-          <div class="wp-step" data-step="3"><span class="wp-dot">3</span><span class="wp-label">Telefonia</span></div>
-          <div class="wp-step" data-step="4"><span class="wp-dot">4</span><span class="wp-label">Raty 0%</span></div>
-          <div class="wp-step" data-step="5"><span class="wp-dot">5</span><span class="wp-label">Start</span></div>
+          <div class="wp-step" data-step="2"><span class="wp-dot">2</span><span class="wp-label">Gabinet</span></div>
+          <div class="wp-step" data-step="3"><span class="wp-dot">3</span><span class="wp-label">Start</span></div>
         </div>
         <form id="wizardForm" autocomplete="on" onsubmit="return wizardSubmit(event)">
 
           <!-- KROK 1 -->
           <div class="wizard-step active" data-step="1">
             <h3 class="ws-title">Gdzie mamy zadzwonić?</h3>
-            <p class="ws-sub">Tu wpisujesz kontakt, w kolejnych krokach prawie tylko klikasz.</p>
+            <p class="ws-sub">Tu wpisujesz kontakt, w dwóch kolejnych krokach prawie tylko klikasz.</p>
             <label class="ws-field"><span>Imię i nazwisko *</span><input type="text" name="name" required autocomplete="name" placeholder="np. Anna Kowalska"></label>
             <label class="ws-field"><span>Email *</span><input type="email" name="email" required autocomplete="email" placeholder="anna@praktyka.pl"></label>
             <label class="ws-field"><span>Numer telefonu *</span><input type="tel" name="phone" required autocomplete="tel" placeholder="+48 600 000 000"></label>
@@ -5490,21 +5488,10 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
 
           <!-- KROK 2 -->
           <div class="wizard-step" data-step="2">
-            <h3 class="ws-title">Jaka jest skala Twojej recepcji?</h3>
+            <h3 class="ws-title">Kilka pytań o Twój gabinet</h3>
             <p class="ws-sub">Cena pakietu zależy od liczby osób w rejestracji.</p>
             <label class="ws-field"><span>Ile osób pracuje w rejestracji? *</span><input type="number" name="receptionCount" min="1" max="100" required value="2" placeholder="np. 5"></label>
             <label class="ws-field"><span>Ile macie lokalizacji? *</span><input type="number" name="locations" min="1" max="50" required value="1" placeholder="np. 1"></label>
-            <div class="ws-why">💡 Cena pakietu skaluje się liniowo, a od 10 osób przejdziesz na pakiet premium — taniej per osoba.</div>
-            <div class="ws-actions">
-              <button type="button" class="ws-btn ws-btn-back" onclick="wizardBack()">← Wstecz</button>
-              <button type="button" class="ws-btn ws-btn-primary" onclick="wizardNext()">Dalej →</button>
-            </div>
-          </div>
-
-          <!-- KROK 3 -->
-          <div class="wizard-step" data-step="3">
-            <h3 class="ws-title">Co macie aktualnie?</h3>
-            <p class="ws-sub">To pomaga nam doradzić Ci najlepszy pakiet — i od razu wiemy, jak podłączyć Wasz numer na czas testu.</p>
             <fieldset class="ws-checkbox-group">
               <legend>Na czym stoi dzisiaj Wasza rejestracja? Zaznaczcie wszystko, co macie *</legend>
               <label class="ws-check"><input type="checkbox" name="numberKinds" value="Stacjonarny" required onchange="toggleNumberKinds()"><span>Numer stacjonarny</span></label>
@@ -5531,25 +5518,8 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
             </div>
           </div>
 
-          <!-- KROK 4 -->
-          <div class="wizard-step" data-step="4">
-            <h3 class="ws-title">Raty 0% dla pacjentów</h3>
-            <p class="ws-sub">Jeszcze jedno pytanie o ofertę dla pacjentów.</p>
-            <fieldset class="ws-radio-group">
-              <legend>Macie raty 0% dla pacjentów? *</legend>
-              <label class="ws-radio"><input type="radio" name="installments" value="Tak" required><span>Tak</span></label>
-              <label class="ws-radio"><input type="radio" name="installments" value="Nie" required><span>Nie</span></label>
-              <label class="ws-radio"><input type="radio" name="installments" value="Planujemy" required><span>Planujemy</span></label>
-            </fieldset>
-            <div class="ws-why">💡 Raty 0% to ogromny argument przy rozmowie — chcę wiedzieć, czy masz go w arsenale.</div>
-            <div class="ws-actions">
-              <button type="button" class="ws-btn ws-btn-back" onclick="wizardBack()">← Wstecz</button>
-              <button type="button" class="ws-btn ws-btn-primary" onclick="wizardNext()">Dalej →</button>
-            </div>
-          </div>
-
-          <!-- KROK 5 -->
-          <div class="wizard-step" data-step="5">
+          <!-- KROK 3 -->
+          <div class="wizard-step" data-step="3">
             <h3 class="ws-title">Kiedy chcesz wystartować?</h3>
             <p class="ws-sub">To ostatnia rzecz — żebym wiedział jaki priorytet ma Twoja sprawa.</p>
             <fieldset class="ws-radio-group">
@@ -6340,7 +6310,7 @@ Cena miesięcznie (brutto, VAT 23%): ${config.monthly_brutto}`
   // ===== WIZARD LOGIC =====
   (function() {
     let currentStep = 1;
-    const totalSteps = 5;
+    const totalSteps = 3;
 
     function getStep(n) { return document.querySelector('.wizard-step[data-step="' + n + '"]'); }
     function getProgress(n) { return document.querySelector('.wp-step[data-step="' + n + '"]'); }
@@ -6382,7 +6352,7 @@ Cena miesięcznie (brutto, VAT 23%): ${config.monthly_brutto}`
     window.wizardBack = function() {
       if (currentStep > 1) showStep(currentStep - 1);
     };
-    /* Enter wysyłał ukryty przycisk z kroku 5, a przeglądarka blokowała to bez komunikatu. */
+    /* Enter wysyłał ukryty przycisk z ostatniego kroku, a przeglądarka blokowała to bez komunikatu. */
     document.getElementById('wizardForm').addEventListener('keydown', function (e) {
       if (e.key !== 'Enter' || e.target.tagName !== 'INPUT' || currentStep === totalSteps) return;
       e.preventDefault();
@@ -6489,7 +6459,6 @@ Cena miesięcznie (brutto, VAT 23%): ${config.monthly_brutto}`
         })(),
         recordingStatus: fd.get('recordingStatus') || '',
         services: services,
-        installments: fd.get('installments'),
         startTime: fd.get('startTime'),
         consent_terms: fd.get('consent_terms') ? 1 : 0,
         consent_contact: fd.get('consent_contact') ? 1 : 0,
@@ -6526,10 +6495,6 @@ Cena miesięcznie (brutto, VAT 23%): ${config.monthly_brutto}`
         'Numer i operator: ' + (data.numberType || '—') + (data.operator ? ' — ' + data.operator : ''),
         'Centralka: ' + data.currentPbx + (data.currentPbxName ? ' (' + data.currentPbxName + ')' : ''),
         'Nagrywanie rozmów: ' + (data.recordingStatus || 'nie dotyczy (brak centralki)'),
-        '',
-        '🦷 USŁUGI',
-        'Profil: ' + services.join(', '),
-        'Raty 0%: ' + data.installments,
         '',
         '⏱️ GOTOWOŚĆ',
         'Termin startu: ' + data.startTime,
