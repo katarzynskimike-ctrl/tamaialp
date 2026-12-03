@@ -1919,9 +1919,17 @@
   @media (max-width: 900px) { .testimonials-grid { grid-template-columns: 1fr; } }
   .testimonials-tamaia { max-width: 860px; margin: 0 auto 80px; display: grid; gap: 24px; }
   .testimonials-tamaia .eyebrow { text-align: center; }
-  .testimonials-tamaia .testimonial { padding: 38px 40px 30px; }
+  .testimonials-tamaia .testimonial { padding: 38px 40px 30px; scroll-margin: 90px 0; }
   .testimonials-tamaia .testimonial-text { font-size: 1.1rem; }
   .testimonials-tamaia .testimonial-text + .testimonial-text { margin-top: -8px; }
+  /* column-reverse: po rozwinięciu „Mniej” stoi pod tekstem, nie w jego środku */
+  .testimonial-more { display: flex; flex-direction: column-reverse; align-items: flex-start; margin: -8px 0 22px; }
+  .testimonial-more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border: 1.5px solid var(--gold-1); border-radius: 6px; color: var(--navy); font-weight: 600; }
+  .testimonial-more summary:hover { background: var(--cream); }
+  .testimonial-more summary::-webkit-details-marker { display: none; }
+  .testimonial-more summary:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+  .testimonial-more .testimonial-text:last-child { margin-bottom: 16px; }
+  .testimonial-more[open] .wiecej, .testimonial-more:not([open]) .mniej { display: none; }
   .testimonials-tamaia .testimonial-avatar { width: 96px; height: 96px; font-size: 1.8rem; }
   .testimonials-tamaia .testimonial-name { font-size: 1.05rem; }
   .testimonials-tamaia .testimonial-role { font-size: 0.95rem; }
@@ -4539,10 +4547,13 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
       </div>
       <div class="testimonial">
         <p class="testimonial-text">Długo szukaliśmy odpowiedniego programu dla naszej placówki stomatologicznej, który pozwoliłby nam skutecznie analizować rozmowy rejestracji z pacjentami. I zdecydowanie się nie zawiedliśmy!</p>
+        <details class="testimonial-more" ontoggle="if (!this.open) this.parentElement.scrollIntoView({ block: 'nearest' });">
+          <summary><span class="wiecej">Więcej</span><span class="mniej">Mniej</span></summary>
         <p class="testimonial-text">Tamaia to genialne narzędzie, które analizuje każdą rozmowę, pozwalając mi w dowolnym momencie wychwycić błędy popełniane podczas obsługi pacjentów, ocenić jakość komunikacji oraz sprawdzić, na jakim poziomie każda z osób z zespołu prowadzi rozmowy.</p>
         <p class="testimonial-text">To również ogromne źródło wiedzy dla menedżera! Mogę sprawdzić liczbę połączeń, dowiedzieć się, jakiego rodzaju wizyty najczęściej poszukują pacjenci i na jakie wizyty umawiają się za pośrednictwem rejestracji – bez konieczności dodatkowego klikania i ręcznego oznaczania każdej wizyty przez pracowników po zakończonej rozmowie. Wszystko dzieje się automatycznie!</p>
         <p class="testimonial-text">Dzięki temu mam realny wgląd nie tylko w jakość pracy rejestracji, ale również w potrzeby pacjentów i funkcjonowanie całej placówki. Mogę szybko reagować, wskazywać obszary wymagające poprawy i podejmować decyzje na podstawie konkretnych danych.</p>
         <p class="testimonial-text">Zdecydowanie polecam każdej placówce medycznej, która stawia na wysoką jakość obsługi, profesjonalizm i rozwój zespołu. Dla nas to ogromne wsparcie w codziennym zarządzaniu kliniką!</p>
+        </details>
         <div class="testimonial-author">
           <div class="testimonial-avatar">
             <img loading="lazy" width="320" height="320" src="/opinia-martyna-thiel.jpg" alt="Martyna Thiel" onerror="this.style.display='none'; this.parentElement.textContent='MT';">
