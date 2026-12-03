@@ -5530,17 +5530,15 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
       <div class="lead-form" id="leadForm">
         <div class="wizard-progress" id="wizardProgress">
           <div class="wp-step active" data-step="1"><span class="wp-dot">1</span><span class="wp-label">Contact</span></div>
-          <div class="wp-step" data-step="2"><span class="wp-dot">2</span><span class="wp-label">Scale</span></div>
-          <div class="wp-step" data-step="3"><span class="wp-dot">3</span><span class="wp-label">Telephony</span></div>
-          <div class="wp-step" data-step="4"><span class="wp-dot">4</span><span class="wp-label">0% finance</span></div>
-          <div class="wp-step" data-step="5"><span class="wp-dot">5</span><span class="wp-label">Start</span></div>
+          <div class="wp-step" data-step="2"><span class="wp-dot">2</span><span class="wp-label">Practice</span></div>
+          <div class="wp-step" data-step="3"><span class="wp-dot">3</span><span class="wp-label">Start</span></div>
         </div>
         <form id="wizardForm" autocomplete="on" onsubmit="return wizardSubmit(event)">
 
           <!-- KROK 1 -->
           <div class="wizard-step active" data-step="1">
             <h3 class="ws-title">Where should we call?</h3>
-            <p class="ws-sub">Type your contact details here. The next steps are almost all clicks.</p>
+            <p class="ws-sub">Type your contact details here. The next two steps are almost all clicks.</p>
             <label class="ws-field"><span>Full name *</span><input type="text" name="name" required autocomplete="name" placeholder="e.g. Anna Kowalska"></label>
             <label class="ws-field"><span>Email *</span><input type="email" name="email" required autocomplete="email" placeholder="anna@practice.pl"></label>
             <label class="ws-field"><span>Phone number *</span><input type="tel" name="phone" required autocomplete="tel" placeholder="+48 600 000 000"></label>
@@ -5554,21 +5552,10 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
 
           <!-- KROK 2 -->
           <div class="wizard-step" data-step="2">
-            <h3 class="ws-title">How big is your front desk?</h3>
+            <h3 class="ws-title">A few questions about your practice</h3>
             <p class="ws-sub">The package price depends on how many people work on reception.</p>
             <label class="ws-field"><span>How many people work on reception? *</span><input type="number" name="receptionCount" min="1" max="100" required value="2" placeholder="e.g. 5"></label>
             <label class="ws-field"><span>How many locations do you have? *</span><input type="number" name="locations" min="1" max="50" required value="1" placeholder="e.g. 1"></label>
-            <div class="ws-why">💡 The package price scales linearly, and from 10 people you move to the premium package — cheaper per person.</div>
-            <div class="ws-actions">
-              <button type="button" class="ws-btn ws-btn-back" onclick="wizardBack()">← Back</button>
-              <button type="button" class="ws-btn ws-btn-primary" onclick="wizardNext()">Next →</button>
-            </div>
-          </div>
-
-          <!-- KROK 3 -->
-          <div class="wizard-step" data-step="3">
-            <h3 class="ws-title">What do you have today?</h3>
-            <p class="ws-sub">This helps us recommend the right package — and tells us how to connect your number for the trial.</p>
             <fieldset class="ws-checkbox-group">
               <legend>What does your front desk use today? Tick everything you have *</legend>
               <label class="ws-check"><input type="checkbox" name="numberKinds" value="Landline" required onchange="toggleNumberKinds()"><span>Landline number</span></label>
@@ -5582,38 +5569,14 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
             <label class="ws-field" id="opPbxField" style="display:none;"><span>Which phone system? *</span><select name="operatorPbx" onchange="toggleOperatorOther('Pbx')"><option value="" selected disabled>— choose from the list —</option><optgroup label="Wirtualna centrala u operatora"><option value="Play Wirtualna Centralka">Play Wirtualna Centralka</option><option value="Orange Wirtualna Centralka">Orange Wirtualna Centralka</option><option value="Netia Wirtualna Centralka">Netia Wirtualna Centralka</option><option value="Plus Centralka Firmy">Plus Centralka Firmy</option><option value="Thulium">Thulium</option><option value="Welyo (dawniej Focus Telecom / Systell)">Welyo (dawniej Focus Telecom / Systell)</option></optgroup><optgroup label="Centralka w gabinecie"><option value="Slican">Slican</option><option value="Panasonic">Panasonic</option><option value="Platan">Platan</option><option value="Yeastar">Yeastar</option><option value="Grandstream">Grandstream</option><option value="Cisco">Cisco</option><option value="Alcatel">Alcatel</option></optgroup><optgroup label="Telefonia internetowa (VoIP)"><option value="FCN (Freeconet)">FCN (Freeconet)</option><option value="Ipfon">Ipfon</option><option value="HaloNet">HaloNet</option><option value="SuperVoIP">SuperVoIP</option><option value="Datera Call-eX">Datera Call-eX</option><option value="3CX">3CX</option><option value="FreePBX / Asterisk">FreePBX / Asterisk</option><option value="Microsoft Teams Phone">Microsoft Teams Phone</option><option value="Zadarma">Zadarma</option><option value="CloudTalk">CloudTalk</option><option value="Telnyx">Telnyx</option><option value="Twilio">Twilio</option></optgroup><option value="Inny">Other — I will type the name</option></select></label>
             <label class="ws-field" id="opPbxOtherField" style="display:none;"><span>Phone system name *</span><input type="text" name="operatorPbxOther" maxlength="80" placeholder="e.g. Slican CCT, Polcom, our own Asterisk"></label>
             <div class="ws-why">💡 We ask because it decides how we forward your calls to us during the trial — mobiles, landlines and phone systems each work differently. Got more than one? Tick them all.</div>
-            <fieldset class="ws-radio-group" id="recordingField" style="display:none;">
-              <legend>Do you record calls? *</legend>
-              <label class="ws-radio"><input type="radio" name="recordingStatus" value="Yes, all calls"><span>Yes, all calls</span></label>
-              <label class="ws-radio"><input type="radio" name="recordingStatus" value="Yes, some calls"><span>Yes, some calls</span></label>
-              <label class="ws-radio"><input type="radio" name="recordingStatus" value="No"><span>No</span></label>
-              <label class="ws-radio"><input type="radio" name="recordingStatus" value="Not sure"><span>Not sure</span></label>
-            </fieldset>
             <div class="ws-actions">
               <button type="button" class="ws-btn ws-btn-back" onclick="wizardBack()">← Back</button>
               <button type="button" class="ws-btn ws-btn-primary" onclick="wizardNext()">Next →</button>
             </div>
           </div>
 
-          <!-- KROK 4 -->
-          <div class="wizard-step" data-step="4">
-            <h3 class="ws-title">0% finance for patients</h3>
-            <p class="ws-sub">One more question about what you offer patients.</p>
-            <fieldset class="ws-radio-group">
-              <legend>Do you offer 0% finance to patients? *</legend>
-              <label class="ws-radio"><input type="radio" name="installments" value="Yes" required><span>Yes</span></label>
-              <label class="ws-radio"><input type="radio" name="installments" value="No" required><span>No</span></label>
-              <label class="ws-radio"><input type="radio" name="installments" value="Planning to" required><span>Planning to</span></label>
-            </fieldset>
-            <div class="ws-why">💡 0% finance is a powerful argument on a call — I want to know whether you have it in your toolkit.</div>
-            <div class="ws-actions">
-              <button type="button" class="ws-btn ws-btn-back" onclick="wizardBack()">← Back</button>
-              <button type="button" class="ws-btn ws-btn-primary" onclick="wizardNext()">Next →</button>
-            </div>
-          </div>
-
-          <!-- KROK 5 -->
-          <div class="wizard-step" data-step="5">
+          <!-- KROK 3 -->
+          <div class="wizard-step" data-step="3">
             <h3 class="ws-title">When would you like to start?</h3>
             <p class="ws-sub">Last thing — so I know how urgent your case is.</p>
             <fieldset class="ws-radio-group">
@@ -6388,7 +6351,7 @@ Monthly price (gross, 23% VAT): ${config.monthly_brutto}`
   // ===== WIZARD LOGIC =====
   (function() {
     let currentStep = 1;
-    const totalSteps = 5;
+    const totalSteps = 3;
 
     function getStep(n) { return document.querySelector('.wizard-step[data-step="' + n + '"]'); }
     function getProgress(n) { return document.querySelector('.wp-step[data-step="' + n + '"]'); }
@@ -6430,7 +6393,7 @@ Monthly price (gross, 23% VAT): ${config.monthly_brutto}`
     window.wizardBack = function() {
       if (currentStep > 1) showStep(currentStep - 1);
     };
-    /* Enter wysyłał ukryty przycisk z kroku 5, a przeglądarka blokowała to bez komunikatu. */
+    /* Enter wysyłał ukryty przycisk z ostatniego kroku, a przeglądarka blokowała to bez komunikatu. */
     document.getElementById('wizardForm').addEventListener('keydown', function (e) {
       if (e.key !== 'Enter' || e.target.tagName !== 'INPUT' || currentStep === totalSteps) return;
       e.preventDefault();
@@ -6468,25 +6431,14 @@ Monthly price (gross, 23% VAT): ${config.monthly_brutto}`
     window.toggleNumberKinds = function() {
       const z = window.zaznaczoneRodzaje();
       const ma = function (w) { return z.indexOf(w) !== -1; };
-      const pbx = ma('Phone system (PBX)');
       ustawPole('opFixedField', ma('Landline'));
       ustawPole('opMobileField', ma('Mobile'));
-      ustawPole('opPbxField', pbx);
+      ustawPole('opPbxField', ma('Phone system (PBX)'));
       /* Pole „Inny" idzie ZA SWOJA LISTA, nie za zaznaczeniem rodzaju — inaczej zmiana
          zdania kasuje nazwe wpisana przez klinike, a lista dalej mowi „Inny". */
       window.toggleOperatorOther('Fixed');
       window.toggleOperatorOther('Mobile');
       window.toggleOperatorOther('Pbx');
-      /* Nagrywanie ma sens wszedzie tam, gdzie JEST centralka — takze w parze z komorka.
-         Przy wyborze jednokrotnym to pytanie nie padalo nigdy poza czysta „Centralka". */
-      const rec = document.getElementById('recordingField');
-      if (rec) {
-        rec.style.display = pbx ? 'block' : 'none';
-        rec.querySelectorAll('input[name="recordingStatus"]').forEach(function (r) {
-          if (pbx) { r.setAttribute('required', 'required'); }
-          else { r.removeAttribute('required'); r.checked = false; }
-        });
-      }
       /* „Przynajmniej jedno zaznaczenie": HTML nie zna takiego warunku dla grupy kratek,
          wiec trzymamy required na WSZYSTKICH, dopoki zadna nie jest zaznaczona. */
       document.querySelectorAll('#wizardForm input[name="numberKinds"]').forEach(function (p) {
@@ -6535,9 +6487,7 @@ Monthly price (gross, 23% VAT): ${config.monthly_brutto}`
           if (!v) return '';
           return v === 'Inny' ? (String(fd.get('operatorPbxOther') || '').trim() || 'Inny') : v;
         })(),
-        recordingStatus: fd.get('recordingStatus') || '',
         services: services,
-        installments: fd.get('installments'),
         startTime: fd.get('startTime'),
         consent_terms: fd.get('consent_terms') ? 1 : 0,
         consent_contact: fd.get('consent_contact') ? 1 : 0,
@@ -6573,11 +6523,6 @@ Monthly price (gross, 23% VAT): ${config.monthly_brutto}`
         '📞 CURRENT SETUP',
         'Number / operator: ' + (data.numberType || '—') + (data.operator ? ' — ' + data.operator : ''),
         'Phone system: ' + data.currentPbx + (data.currentPbxName ? ' (' + data.currentPbxName + ')' : ''),
-        'Call recording: ' + (data.recordingStatus || 'n/a (no phone system)'),
-        '',
-        '🦷 SERVICES',
-        'Profile: ' + services.join(', '),
-        '0% finance: ' + data.installments,
         '',
         '⏱️ READINESS',
         'Start date: ' + data.startTime,
