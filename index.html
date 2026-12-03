@@ -1917,6 +1917,23 @@
   .testimonial-name { font-weight: 700; color: var(--navy); font-size: 0.95rem; }
   .testimonial-role { color: var(--text-muted); font-size: 0.85rem; }
   @media (max-width: 900px) { .testimonials-grid { grid-template-columns: 1fr; } }
+  .testimonials-tamaia { max-width: 860px; margin: 0 auto 80px; display: grid; gap: 24px; }
+  .testimonials-tamaia .eyebrow { text-align: center; }
+  .testimonials-tamaia .testimonial { padding: 38px 40px 30px; scroll-margin: 90px 0; }
+  .testimonials-tamaia .testimonial-text { font-size: 1.1rem; }
+  .testimonials-tamaia .testimonial-text + .testimonial-text { margin-top: -8px; }
+  /* column-reverse: po rozwinięciu „Mniej” stoi pod tekstem, nie w jego środku */
+  .testimonial-more { display: flex; flex-direction: column-reverse; align-items: flex-start; margin: -8px 0 22px; }
+  .testimonial-more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border: 1.5px solid var(--gold-1); border-radius: 6px; color: var(--navy); font-weight: 600; }
+  .testimonial-more summary:hover { background: var(--cream); }
+  .testimonial-more summary::-webkit-details-marker { display: none; }
+  .testimonial-more summary:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+  .testimonial-more .testimonial-text:last-child { margin-bottom: 16px; }
+  .testimonial-more[open] .wiecej, .testimonial-more:not([open]) .mniej { display: none; }
+  .testimonials-tamaia .testimonial-avatar { width: 96px; height: 96px; font-size: 1.8rem; }
+  .testimonials-tamaia .testimonial-name { font-size: 1.05rem; }
+  .testimonials-tamaia .testimonial-role { font-size: 0.95rem; }
+  @media (max-width: 600px) { .testimonials-tamaia { margin-bottom: 56px; } .testimonials-tamaia .testimonial { padding: 28px 24px 24px; } .testimonials-tamaia .testimonial-text { font-size: 1rem; } .testimonials-tamaia .testimonial-avatar { width: 80px; height: 80px; } }
 
   /* ===== FEATURES ===== */
   .features { background: var(--white); }
@@ -4514,10 +4531,55 @@ if(d==='accepted')window.tamaiaZaladujGA();})();
 <!-- ===== TESTIMONIALS ===== -->
 <section class="testimonials" id="testimonials" aria-labelledby="testimonials-h">
   <div class="container">
+    <div class="testimonials-tamaia">
+      <span class="eyebrow">Opinie o TAMAIA</span>
+      <div class="testimonial">
+        <p class="testimonial-text">Tamaia to świetne narzędzie dla rejestracji gabinetów stomatologicznych, zarówno małych, jak i dużych klinik. Od momentu pojawienia się Tamai w naszej praktyce nie zaginęło ani jedno połączenie telefoniczne. Szybki dostęp do nagrań i transkrypcji. Polecam.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">
+            <img loading="lazy" width="320" height="320" src="/opinia-maciej-pogorzelski.jpg" alt="Maciej Pogorzelski" onerror="this.style.display='none'; this.parentElement.textContent='MP';">
+          </div>
+          <div>
+            <div class="testimonial-name">Maciej Pogorzelski</div>
+            <div class="testimonial-role">Dyrektor przychodni · AnnaMED.pl</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial-text">Tamaia to genialne narzędzie, które analizuje każdą rozmowę, pozwalając mi w dowolnym momencie wychwycić błędy popełniane podczas obsługi pacjentów, ocenić jakość komunikacji oraz sprawdzić, na jakim poziomie każda z osób z zespołu prowadzi rozmowy. Długo szukaliśmy odpowiedniego programu dla naszej placówki stomatologicznej, który pozwoliłby nam skutecznie analizować rozmowy rejestracji z pacjentami. I zdecydowanie się nie zawiedliśmy!</p>
+        <details class="testimonial-more" ontoggle="if (!this.open) this.parentElement.scrollIntoView({ block: 'nearest' });">
+          <summary><span class="wiecej">Więcej</span><span class="mniej">Mniej</span></summary>
+        <p class="testimonial-text">To również ogromne źródło wiedzy dla menedżera! Mogę sprawdzić liczbę połączeń, dowiedzieć się, jakiego rodzaju wizyty najczęściej poszukują pacjenci i na jakie wizyty umawiają się za pośrednictwem rejestracji – bez konieczności dodatkowego klikania i ręcznego oznaczania każdej wizyty przez pracowników po zakończonej rozmowie. Wszystko dzieje się automatycznie!</p>
+        <p class="testimonial-text">Dzięki temu mam realny wgląd nie tylko w jakość pracy rejestracji, ale również w potrzeby pacjentów i funkcjonowanie całej placówki. Mogę szybko reagować, wskazywać obszary wymagające poprawy i podejmować decyzje na podstawie konkretnych danych.</p>
+        <p class="testimonial-text">Zdecydowanie polecam każdej placówce medycznej, która stawia na wysoką jakość obsługi, profesjonalizm i rozwój zespołu. Dla nas to ogromne wsparcie w codziennym zarządzaniu kliniką!</p>
+        </details>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">
+            <img loading="lazy" width="320" height="320" src="/opinia-martyna-thiel.jpg" alt="Martyna Thiel" onerror="this.style.display='none'; this.parentElement.textContent='MT';">
+          </div>
+          <div>
+            <div class="testimonial-name">Martyna Thiel</div>
+            <div class="testimonial-role">Dentistica</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial-text">Wreszcie! Po 10 latach prowadzenia <span style="white-space: nowrap">8-stanowiskowych</span> gabinetów (4&nbsp;rejestratorki) mamy świetne narzędzie do analizy rozmów. Logiczne, proste i przede wszystkim skuteczne. Ilość odebranych telefonów, ilość nieodebranych, ilość „odzyskanych” pacjentów to niezbędne dane do analizy pracy nowoczesnego gabinetu. Po 2&nbsp;tygodniach od wprowadzenia systemu już widzimy wymierne efekty poprawiające pracę rejestracji.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">
+            <img loading="lazy" width="320" height="320" src="/opinia-dorota-bereta.jpg" alt="Dorota Bereta" onerror="this.style.display='none'; this.parentElement.textContent='DB';">
+          </div>
+          <div>
+            <div class="testimonial-name">Dorota Bereta</div>
+            <div class="testimonial-role">Dyrektor Zarządzająca · Strefa Zęba Sp. z o.o.</div>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="section-header">
       <span class="eyebrow">Co mówią klienci Michała</span>
       <h2 id="testimonials-h">Standardy rozmów w rejestracji stomatologicznej, których uczę od 14 lat</h2>
-      <p>Te opinie dotyczą szkoleń <a href="https://doskonalaobslugapacjenta.pl/referencje" target="_blank" rel="noopener" style="color: var(--gold-1); font-weight: 600;">Doskonałej Obsługi Pacjenta</a> — programu, który stoi za skryptami i sposobem pracy w Doskonałej Rejestracji.</p>
+      <p>Poniższe opinie dotyczą szkoleń <a href="https://doskonalaobslugapacjenta.pl/referencje" target="_blank" rel="noopener" style="color: var(--gold-1); font-weight: 600;">Doskonałej Obsługi Pacjenta</a> — programu, który stoi za skryptami i sposobem pracy w Doskonałej Rejestracji.</p>
     </div>
     <div class="testimonials-grid">
       <div class="testimonial">
