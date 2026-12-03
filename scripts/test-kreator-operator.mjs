@@ -87,11 +87,6 @@ function zbudujDom(rodzaje) {
   const kratki = rodzaje.map(w => el('input', { name: 'numberKinds', type: 'checkbox', required: 'required' }));
   kratki.forEach((k, i) => { k.value = rodzaje[i]; });
 
-  const nagrywanie = el('fieldset');
-  nagrywanie.style.display = 'none';
-  for (const w of ['a', 'b']) nagrywanie.children.push(el('input', { name: 'recordingStatus', value: w }));
-  wezly.recordingField = nagrywanie;
-
   const document = {
     getElementById: id => wezly[id] || null,
     querySelector: sel => {
@@ -179,7 +174,6 @@ for (const plik of PLIKI) {
   /* Druga strona tej samej monety: pole `required` schowane przez display:none blokuje
      formularz BEZ komunikatu, bo przeglądarka nie ma nad czym pokazać dymka. */
   const ukryteObowiazkowe = () => Object.keys(dom.wezly)
-    .filter(id => id !== 'recordingField')
     .filter(id => !widoczne(dom.wezly[id]) && wymagane(dom.wezly[id]));
 
   const sekwencja = [
@@ -198,18 +192,13 @@ for (const plik of PLIKI) {
   ok(potkniecia.length === 0,
      'przez całą sekwencję zmian zdania ANI RAZU nie ma ukrytego pola obowiązkowego', potkniecia);
 
-  /* ── 4. Nagrywanie pojawia się WSZĘDZIE tam, gdzie jest centralka ─────── */
-  /* Przy wyborze jednokrotnym to pytanie nie padało nigdy poza czystą „Centralką" —
-     klinika z centralką i komórką nie była o nie pytana w ogóle. */
-  zaznacz(R.pbx);
-  const samaCentralka = widoczne(dom.wezly.recordingField);
-  zaznacz(R.kom, R.pbx);
-  const centralkaZKomorka = widoczne(dom.wezly.recordingField);
-  zaznacz(R.kom);
-  const bezCentralki = widoczne(dom.wezly.recordingField);
-  ok(samaCentralka && centralkaZKomorka && !bezCentralki,
-     'pytanie o nagrywanie pada zawsze przy centralce, także w parze z komórką',
-     { samaCentralka, centralkaZKomorka, bezCentralki });
+  /* ── 4. Trzy kroki: liczba w kodzie = kroki na stronie = kropki na pasku ── */
+  /* Rozjazd chowa ostatni krok albo przycisk wysyłki, bez żadnego komunikatu. */
+  const numery = klasa => [...html.matchAll(new RegExp('class="' + klasa + '(?: active)?" data-step="(\\d+)"', 'g'))].map(m => m[1]).join();
+  const razem = (/const totalSteps = (\d+);/.exec(html) || [])[1];
+  ok(razem === '3' && numery('wizard-step') === '1,2,3' && numery('wp-step') === '1,2,3',
+     'trzy kroki w kodzie, w formularzu i na pasku', { razem, kroki: numery('wizard-step'), pasek: numery('wp-step') });
+  ok(!/installments|recordingStatus|recordingField/.test(html), 'nie pytamy o raty ani o nagrywanie');
 
   /* ── 5. Słownictwo opisu zgodne z językiem strony ─────────────────────── */
   const opisJez = w.operatorOpis(fd({
