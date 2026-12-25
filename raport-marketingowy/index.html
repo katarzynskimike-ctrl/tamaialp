@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Raport marketingowy: przykład | TAMAIA</title>
+<meta name="description" content="Ile telefonów i umówionych wizyt przyniosła każda kampania. Przykład z fikcyjnymi danymi.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TAMAIA">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Raport marketingowy: przykład | TAMAIA">
+<meta property="og:description" content="Ile telefonów i umówionych wizyt przyniosła każda kampania. Przykład z fikcyjnymi danymi.">
+<meta property="og:url" content="https://www.tamaia.pl/raport-marketingowy">
+<meta property="og:image" content="https://www.tamaia.pl/og-cover-v2.jpg">
+<link rel="icon" href="/favicon.ico">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="stylesheet" href="/raport-marketingowy/style.css">
+<link rel="stylesheet" href="/raport-marketingowy/strona.css">
+</head>
+<body>
+<div class="wrap" id="top">
+
+  <header class="head">
+    <div>
+      <h1>Raport marketingowy</h1>
+      <div class="sub">Klinika Przykładowa · od kliknięcia w reklamę do umówionej wizyty</div>
+    </div>
+    <div class="seg" role="group" aria-label="Miesiąc" id="miesiace">
+      <button type="button" data-m="2026-08" aria-pressed="false">sierpień</button>
+      <button type="button" data-m="2026-09" aria-pressed="true">wrzesień 2026</button>
+    </div>
+  </header>
+
+  <div class="chips" role="group" aria-label="Platforma reklamowa" id="platformy">
+    <button type="button" class="chip" data-p="wszystkie" aria-pressed="true">Wszystkie kampanie</button>
+    <button type="button" class="chip" data-p="google" aria-pressed="false">Google Ads <span class="num" id="lp-google">48 tel.</span></button>
+    <button type="button" class="chip" data-p="meta" aria-pressed="false">Meta <span class="num" id="lp-meta">17 tel.</span></button>
+  </div>
+
+  <div id="baner" hidden></div>
+  <main id="tresc" style="display:grid;gap:24px"></main>
+  <p class="sub" style="margin:24px 0 0">Raport przykładowy: klinika, kampanie i liczby są fikcyjne.</p>
+</div>
+
+<div class="tlo" id="tlo"></div>
+<aside class="szuflada" id="szuflada" role="dialog" aria-modal="true" aria-labelledby="sz-tytul" aria-hidden="true" inert></aside>
+
+<script src="/raport-marketingowy/app.js"></script>
+<script src="/raport-marketingowy/strona.js"></script>
+</body>
+</html>
